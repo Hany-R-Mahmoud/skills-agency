@@ -20,6 +20,10 @@
   ],
   "features": [
     {
+      "en": "Bilingual public landing at / and the agency catalogue at /app.",
+      "ar": "صفحة عامة بالعربية والإنجليزية، ودليل الوكالة على المسار /app."
+    },
+    {
       "en": "spec-kit (`.specify`, `.agents`, `.opencode`)",
       "ar": "spec-kit (`.specify`, `.agents`, `.opencode`)"
     },

@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import HomePageContent from "@/components/home/HomePageContent";
+import { LandingPage } from "@/landing/LandingPage";
+import content from "@/landing/landing-content.json";
 import { createPageMetadata } from "@/lib/metadata";
 
 const homeMetadata = createPageMetadata({
-  title: "The Agency",
-  description:
-    "Cinematic showcase for a public roster of AI specialists, departments, and playbook-driven workflows.",
+  title: content.copy.en.name,
+  description: content.copy.en.intro,
   path: "/",
+  imagePath: content.images.wide,
 });
 
 homeMetadata.title = {
-  absolute: "The Agency",
+  absolute: content.copy.en.name + " | " + content.copy.ar.name,
 };
 
 export const metadata: Metadata = homeMetadata;
 
 export default function HomePage() {
-  return <HomePageContent />;
+  return <LandingPage />;
 }

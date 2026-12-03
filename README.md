@@ -36,6 +36,8 @@ npx next build --webpack
 
 ## Apex Yard portfolio snapshot
 
+- Public landing: `/`. Agency catalogue: `/app`.
+
 - Status: showcase
 - Category: Web
 - Source of truth: [docs/portfolio.json](docs/portfolio.json)
