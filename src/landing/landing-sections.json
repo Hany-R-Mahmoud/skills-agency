@@ -1,0 +1,55 @@
+[
+  {
+    "kind": "part",
+    "args": [
+      "Route a brief to the right department|وجّه المهمة للقسم المناسب",
+      {
+        "kind": "choose",
+        "args": [
+          "Illustrative handoff|تسليم توضيحي",
+          [
+            [
+              "Turn a workflow into implementation|حوّل مسار استخدام لتنفيذ",
+              "Engineering & Systems is a starting point. Read the relevant specialist profile before choosing a role.|ابدأ بـEngineering & Systems واقرأ ملف المتخصص قبل ما تختار الدور."
+            ],
+            [
+              "Review a release for quality|راجع جودة إصدار",
+              "Start in Ops & Quality and check the review scope of each specialist.|ابدأ في Ops & Quality وراجع نطاق كل متخصص."
+            ],
+            [
+              "Find and retain prior decisions|ارجع للقرارات السابقة واحتفظ بيها",
+              "Browse Research & Continuity and compare the role descriptions.|اتصفّح Research & Continuity وقارن وصف الأدوار."
+            ]
+          ]
+        ]
+      },
+      "agency-directory"
+    ]
+  },
+  {
+    "kind": "part",
+    "args": [
+      "Read a role before assigning work|اقرأ الدور قبل ما تسلّم الشغل",
+      {
+        "kind": "details",
+        "args": [
+          [
+            [
+              "Scope|النطاق",
+              "Start with the responsibilities described in the profile.|ابدأ بالمسؤوليات المكتوبة في الملف."
+            ],
+            [
+              "Department|القسم",
+              "Look at the other specialists in the same group to understand how the disciplines sit together.|بص على باقي المتخصصين في القسم عشان تعرف الأدوار بتكمّل بعض إزاي."
+            ],
+            [
+              "Related teams|فرق مرتبطة",
+              "Use the directory to move to the group responsible for the next part of the work.|استخدم الدليل عشان تروح للفريق المسؤول عن الجزء اللي بعده."
+            ]
+          ]
+        ]
+      },
+      "archive"
+    ]
+  }
+]

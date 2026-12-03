@@ -1,0 +1,24 @@
+{
+  "copy": {
+    "en": {
+      "name": "Skills Agency",
+      "category": "Specialist and department directory",
+      "head": "Know who owns each part of the work.",
+      "intro": "Explore the agency by department and open specialist profiles to understand the scope of each role.",
+      "cta": "Open The Agency",
+      "explore": "Find a sample department"
+    },
+    "ar": {
+      "name": "Skills Agency",
+      "category": "دليل الفرق والمتخصصين",
+      "head": "اعرف أنهي فريق مسؤول عن كل جزء.",
+      "intro": "استكشف الوكالة حسب الأقسام وافتح ملفات المتخصصين عشان تعرف نطاق كل دور.",
+      "cta": "افتح الوكالة",
+      "explore": "شوف قسم مناسب لمهمة"
+    }
+  },
+  "images": {
+    "wide": "/landing-wide.webp",
+    "portrait": "/landing-portrait.webp"
+  }
+}
