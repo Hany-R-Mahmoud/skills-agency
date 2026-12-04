@@ -1,7 +1,7 @@
 .product-landing {
   --landing-bg: var(--surface-void);
   --landing-ink: var(--text-primary);
-  --landing-primary: var(--accent-cyan);
+  --landing-primary: var(--text-primary);
   --landing-on-primary: var(--surface-void);
   background: var(--landing-bg);
   color: var(--landing-ink);
