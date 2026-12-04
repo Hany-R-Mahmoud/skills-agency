@@ -1,4 +1,6 @@
 "use client";
+import { ThemeIconToggle } from './ThemeIconToggle';
+
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { getDocumentTheme, resolveTheme, setTheme, subscribeToTheme } from '@/lib/theme';
@@ -32,7 +34,7 @@ export function LandingPage() {
       <header className="product-landing__header">
         <a href="/" className="product-landing__brand"><img src="/icons/skills-agency-192.png" width="42" height="42" alt="" />{text.name}</a>
         <button type="button" lang={arabic ? 'en' : 'ar'} onClick={() => setLocale(arabic ? 'en' : 'ar')}>{arabic ? 'English' : 'العربية'}</button>
-        <button type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={arabic ? 'تغيير المظهر' : 'Change appearance'}>{theme === 'dark' ? (arabic ? 'فاتح' : 'Light') : (arabic ? 'داكن' : 'Dark')}</button>
+        <ThemeIconToggle theme={theme} onChange={setTheme} arabic={arabic} />
       </header>
       <main>
         <section className="product-landing__hero">
