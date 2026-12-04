@@ -24,8 +24,10 @@ export function getStoredTheme(): ThemeMode | null {
     return null;
   }
 
-  const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-  return isThemeMode(storedTheme) ? storedTheme : null;
+  try {
+    const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return isThemeMode(storedTheme) ? storedTheme : null;
+  } catch { return getDocumentTheme(); }
 }
 
 export function resolveTheme(): ThemeMode {
@@ -56,7 +58,7 @@ function emitThemeChange(): void {
 
 export function setTheme(theme: ThemeMode): void {
   if (typeof window !== "undefined") {
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    try { window.localStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* Session-only theme. */ }
   }
 
   applyTheme(theme);
@@ -73,7 +75,8 @@ export function subscribeToTheme(listener: () => void): () => void {
   themeListeners.add(listener);
 
   function handleStorage(event: StorageEvent): void {
-    if (event.key === THEME_STORAGE_KEY) {
+    if (event.key === THEME_STORAGE_KEY || event.key === null) {
+      applyTheme(resolveTheme());
       listener();
     }
   }
