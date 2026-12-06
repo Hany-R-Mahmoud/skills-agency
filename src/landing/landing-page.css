@@ -72,3 +72,59 @@
 .product-landing__table { overflow-x: auto; }
 .product-landing table { border-collapse: collapse; width: 100%; }
 .product-landing :is(th, td) { text-align: start; padding: .6rem; border: 1px solid currentColor; }
+
+/* Opt out of the browser button face so both project themes keep contrast. */
+.product-landing button { background-color: var(--landing-bg); }
+.product-landing button[aria-pressed="true"] { background-color: var(--landing-primary); }
+
+/* Keep Arabic copy off the subject without mirroring the hero artwork. */
+.product-landing[dir="rtl"] .product-landing__hero {
+  overflow: hidden;
+  background: var(--landing-bg);
+  color: var(--landing-ink);
+}
+.product-landing[dir="rtl"] .product-landing__hero::before { content: none; }
+@media (min-width: 768px) {
+  .product-landing[dir="rtl"] .product-landing__hero {
+    --hero-art: 64%;
+    --hero-edge: clamp(1.25rem, 4vw, 4.5rem);
+    align-items: center;
+    min-height: clamp(28rem, 42vw, 40rem);
+  }
+  .product-landing[dir="rtl"] .product-landing__hero picture {
+    inset: 0 0 0 auto;
+    width: var(--hero-art);
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, #000 23%);
+  }
+  .product-landing[dir="rtl"] .product-landing__hero picture img { object-position: 76% center; }
+  .product-landing[dir="rtl"] .product-landing__intro {
+    width: calc(100% - var(--hero-art) - var(--hero-edge) - 1rem);
+    margin: 0 auto 0 var(--hero-edge);
+    padding-block: clamp(1.6rem, 4vw, 3.5rem);
+  }
+  .product-landing[dir="rtl"] .product-landing__hero h1 {
+    font-size: clamp(1.85rem, 3.9vw, 4rem);
+    max-width: 100%;
+    line-height: 1.16;
+  }
+}
+@media (width < 768px) {
+  .product-landing[dir="rtl"] .product-landing__hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .product-landing[dir="rtl"] .product-landing__hero picture {
+    position: relative;
+    inset: auto;
+    height: clamp(12rem, 65vw, 21rem);
+    z-index: 0;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .product-landing[dir="rtl"] .product-landing__hero picture img { object-position: 65% 49%; }
+  .product-landing[dir="rtl"] .product-landing__intro {
+    padding-block: 1.25rem 2.25rem;
+    overflow-wrap: anywhere;
+  }
+}

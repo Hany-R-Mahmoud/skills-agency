@@ -1,6 +1,7 @@
 import "@/app/globals.css";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import PwaProvider from "@/components/pwa/PwaProvider";
+import ThemeBootstrap from "@/components/layout/ThemeBootstrap";
 import agencyTheme from "@/styles/antd.config";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { ConfigProvider } from "antd";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <ThemeBootstrap />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
