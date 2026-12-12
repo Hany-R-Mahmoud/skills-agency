@@ -1,14 +1,20 @@
 {
   "name": "The Agency — Skills Agency",
   "short_name": "The Agency",
-  "description": "A live public roster for every Agency operator.",
+  "description": "A directory of public AI specialist roles and skill packs.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0d10",
   "theme_color": "#0b0d10",
+  "shortcuts": [
+    { "name": "Open the directory", "url": "/app" },
+    { "name": "Pack setup", "url": "/about#install" }
+  ],
   "icons": [
     {
       "src": "/icons/skills-agency-192.png",

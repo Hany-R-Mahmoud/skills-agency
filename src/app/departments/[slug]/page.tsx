@@ -28,7 +28,7 @@ interface DepartmentSceneContent {
   pulseLabel: string;
   pulseBars: number[];
   feedTitle: string;
-  feedItems: Array<{ title: string; body: string; age: string }>;
+  feedItems: Array<{ title: string; body: string }>;
   systems: Array<{ title: string; description: string }>;
 }
 
@@ -38,7 +38,7 @@ const departmentScene: Record<string, DepartmentSceneContent> = {
     heroLead: "COMMAND",
     heroAccent: "CENTER",
     description:
-      "Orchestrating the global intelligence network through high-density data synthesis and real-time operational oversight.",
+      "Plan work, split a brief into stages, and route it to the right team.",
     pulseLabel: "Global routing pressure",
     pulseBars: [54, 38, 62, 27, 68, 42, 73, 49, 88, 57, 64, 46],
     feedTitle: "Agent status feed",
@@ -46,31 +46,28 @@ const departmentScene: Record<string, DepartmentSceneContent> = {
       {
         title: "Priority routing stabilized",
         body: "Mission queue redistributed across command leads and orchestration lanes.",
-        age: "2m ago",
       },
       {
-        title: "Escalation protocol online",
+        title: "Review path example",
         body: "High-risk intake paths now require full gate sequencing before dispatch.",
-        age: "12m ago",
       },
       {
         title: "Decision bandwidth elevated",
         body: "Cross-team coordination throughput increased for multi-agent execution.",
-        age: "31m ago",
       },
     ],
     systems: [
       {
         title: "Knowledge core",
-        description: "Encrypted repository of strategy prompts, context packs, and dispatch heuristics.",
+        description: "A suggested way to organize strategy prompts and context packs.",
       },
       {
         title: "Sync protocol",
         description: "Multi-department operational alignment for branching missions and live reprioritization.",
       },
       {
-        title: "Terminal access",
-        description: "Low-level command routing for floor-wide coordination, escalation, and override paths.",
+        title: "Coordination example",
+        description: "An example of routing a brief to another team and deciding when a human should review it.",
       },
     ],
   },
@@ -87,17 +84,14 @@ const departmentScene: Record<string, DepartmentSceneContent> = {
       {
         title: "Feature execution active",
         body: "Approved workstreams now flowing through implementation and refactor channels.",
-        age: "4m ago",
       },
       {
         title: "Patch lane warmed",
         body: "Low-friction fixes are ready to ship through the frontend-first delivery surface.",
-        age: "19m ago",
       },
       {
         title: "Integration stability nominal",
         body: "Production-readiness checks holding steady across core implementation zones.",
-        age: "43m ago",
       },
     ],
     systems: [
@@ -128,17 +122,14 @@ const departmentScene: Record<string, DepartmentSceneContent> = {
       {
         title: "Decision quality elevated",
         body: "Design, product, and growth lanes are now aligned around clearer outputs and faster routing.",
-        age: "3m ago",
       },
       {
         title: "Strategy packets stabilized",
         body: "Roadmap, UX, and commercial briefs are landing in a tighter, more reusable artifact format.",
-        age: "17m ago",
       },
       {
         title: "Premium handoff locked",
         body: "Creative direction and execution guidance are staying consistent across adjacent specialist lanes.",
-        age: "36m ago",
       },
     ],
     systems: [
@@ -169,17 +160,14 @@ const departmentScene: Record<string, DepartmentSceneContent> = {
       {
         title: "Regression sweep active",
         body: "Review, testing, and debugging surfaces are currently synchronized on critical flows.",
-        age: "6m ago",
       },
       {
-        title: "Evidence capture online",
+        title: "Evidence capture example",
         body: "Verification outputs now include browser, runtime, and route-level confirmation.",
-        age: "21m ago",
       },
       {
         title: "Failure triage standing by",
         body: "Root-cause lanes prepared for regressions, flakiness, and unclear runtime behavior.",
-        age: "39m ago",
       },
     ],
     systems: [
@@ -210,17 +198,14 @@ const departmentScene: Record<string, DepartmentSceneContent> = {
       {
         title: "Boundary review engaged",
         body: "Sensitive flows under active inspection for auth, validation, and leakage risk.",
-        age: "5m ago",
       },
       {
         title: "Remediation guidance primed",
         body: "Hardening recommendations are ready for implementation and retest.",
-        age: "24m ago",
       },
       {
         title: "Surface area narrowed",
         body: "Risky pathways isolated for focused review before release progression.",
-        age: "52m ago",
       },
     ],
     systems: [
@@ -251,17 +236,14 @@ const departmentScene: Record<string, DepartmentSceneContent> = {
       {
         title: "Documentation channel active",
         body: "Implementation learnings are being translated into durable reference material.",
-        age: "7m ago",
       },
       {
         title: "Handoff archive synchronized",
         body: "Session context and continuity packs are ready for transfer across tools and timelines.",
-        age: "18m ago",
       },
       {
         title: "Memory quality elevated",
         body: "Summaries now favor long-lived utility over disposable logs and noise.",
-        age: "47m ago",
       },
     ],
     systems: [
@@ -298,12 +280,13 @@ export async function generateMetadata({
   if (!department) {
     return {
       title: "Department not found",
+      robots: { index: false, follow: false },
     };
   }
 
   return createPageMetadata({
     title: department.name,
-    description: `${department.tagline}. Explore the ${department.name} roster, systems context, and active specialist pages.`,
+    description: `${department.tagline}. Explore the ${department.name} roster, systems context, and specialist profiles.`,
     path: `/departments/${department.slug}`,
     imagePath: getDepartmentImagePath(department.id),
   });
@@ -333,7 +316,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
       <MainArea
         eyebrow={department.name}
         title={department.tagline}
-        description="Department landing experience with live status, systems context, and direct entry into each assigned specialist."
+        description="Department profiles and illustrative workflow examples."
         hideHeader
       >
         <section className={styles.deckNav}>
@@ -354,7 +337,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
             <a href={getDepartmentDownloadPath(slug)} className={styles.downloadAction} download>
               Download department
             </a>
-            <Link href="/" className={styles.initAction}>
+            <Link href="/app" className={styles.initAction}>
               Return to floor
             </Link>
           </div>
@@ -365,7 +348,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
             <div className={styles.heroHeading}>
               <div className={styles.heroBadge}>
                 <span className={styles.heroDot} aria-hidden />
-                {scene.systemCode}
+                Demo · {scene.systemCode.split(" // ")[1]}
               </div>
 
               <div className={styles.heroCopy}>
@@ -392,19 +375,19 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
 
           <div className={styles.heroMetrics}>
             <div className={styles.metricCard}>
-              <span className="label-sm">Active specialists</span>
+              <span className="label-sm">Demo online</span>
               <strong>{departmentSummary.onlineCount}</strong>
               <span>{department.agents.length} assigned to this room</span>
             </div>
             <div className={styles.metricCard}>
-              <span className="label-sm">Playbooks loaded</span>
+              <span className="label-sm">Listed playbooks</span>
               <strong>{playbookCount}</strong>
-              <span>Total internal skill loads active across this room</span>
+              <span>Playbooks associated with this department</span>
             </div>
             <div className={styles.metricCard}>
-              <span className="label-sm">Command status</span>
+              <span className="label-sm">Room code</span>
               <strong>{scene.systemCode.split(" // ")[1]}</strong>
-              <span>Operational and synchronized</span>
+              <span>Illustrative room, not a live system</span>
             </div>
           </div>
         </section>
@@ -417,8 +400,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
                 <h2>{scene.pulseLabel}</h2>
               </div>
               <div className={styles.panelBadges}>
-                <span>Real-time feed</span>
-                <span>Encrypted</span>
+                <span>Sample data</span>
               </div>
             </div>
             <div className={styles.chart}>
@@ -428,6 +410,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
                 </div>
               ))}
             </div>
+            <p>Illustrative activity by hour; not measured usage.</p>
             <div className={styles.chartLabels}>
               <span>00:00 UTC</span>
               <span>06:00 UTC</span>
@@ -440,17 +423,17 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
           <aside className={styles.feedPanel}>
             <div className={styles.panelHeader}>
               <div>
-                <p className="label-sm">Signal feed</p>
+                <p className="label-sm">Sample timeline</p>
                 <h2>{scene.feedTitle}</h2>
               </div>
             </div>
             <div className={styles.feedList}>
-              {scene.feedItems.map((item) => (
+              {scene.feedItems.map((item, index) => (
                 <article key={item.title} className={styles.feedItem}>
                   <div className={styles.feedTitleRow}>
                     <span className={styles.feedPip} />
                     <strong>{item.title}</strong>
-                    <span>{item.age}</span>
+                    <span>Example {index + 1}</span>
                   </div>
                   <p>{item.body}</p>
                 </article>
@@ -463,7 +446,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
           <div className={styles.sectionHeader}>
             <div>
               <p className="label-sm">Personnel</p>
-              <h2>{department.name} operators on active rotation.</h2>
+              <h2>{department.name} specialist profiles.</h2>
             </div>
             <a href={getDepartmentDownloadPath(slug)} className={styles.sectionDownload} download>
               Download department pack
@@ -488,7 +471,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
                     <span className="label-sm">{agent.codename}</span>
                     <span className={styles.statusMeta}>
                       <StatusPip status={agent.status} />
-                      {agent.status}
+                      Demo: {agent.status}
                     </span>
                   </div>
                   <h3>{agent.name}</h3>

@@ -30,6 +30,7 @@ export async function generateMetadata({
   if (!agent) {
     return {
       title: "Agent not found",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -63,7 +64,7 @@ export default async function AgentRoutePage({ params }: AgentPageProps) {
       <MainArea
         eyebrow={agent.departmentName}
         title={agent.name}
-        description="Portrait-first field file with cross-platform invocation guidance, best-fit usage notes, and the internal playbooks behind each public agent."
+        description="Public specialist profile with usage guidance and related playbooks."
         hideHeader
       >
         <AgentProfilePage agent={agent} relatedAgents={relatedAgents} />
