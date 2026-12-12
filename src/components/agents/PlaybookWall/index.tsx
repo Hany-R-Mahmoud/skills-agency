@@ -14,8 +14,8 @@ export default function PlaybookWall({
     <section className={styles.wall} data-department={departmentId}>
       <div className={styles.header}>
         <div>
-          <p className="label-sm">Playbooks loaded</p>
-          <h3>Internal skill lanes this agent brings online.</h3>
+          <p className="label-sm">Related playbooks</p>
+          <h3>Playbooks associated with this role.</h3>
         </div>
         <span className={styles.count}>{playbooks.length} loaded</span>
       </div>

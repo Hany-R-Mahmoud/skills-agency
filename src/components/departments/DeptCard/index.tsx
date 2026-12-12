@@ -21,7 +21,7 @@ export default function DeptCard({ department }: DeptCardProps) {
       <p className={styles.tagline}>{department.tagline}</p>
       <dl className={styles.metrics}>
         <div>
-          <dt className="label-sm">Online</dt>
+          <dt className="label-sm">Demo online</dt>
           <dd>{department.onlineCount}</dd>
         </div>
         <div>

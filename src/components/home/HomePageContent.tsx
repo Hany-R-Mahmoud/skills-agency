@@ -31,7 +31,7 @@ export default function HomePageContent() {
       <MainArea
         eyebrow="Command Floor"
         title="The Agency"
-        description={`Version 3 command floor with a portrait-first roster, glass-wall office navigation, and direct access to the ${stats.totalAgents} public agents.`}
+        description="Browse public AI specialist profiles and choose a skill pack for your work."
         hideHeader
       >
         <section className={styles.hero}>
@@ -42,10 +42,9 @@ export default function HomePageContent() {
               {stats.totalAgents} public agents. {stats.totalDepartments} departments. One command floor.
             </p>
             <p>
-              Review the agency&apos;s leadership, delivery, design, quality,
-              security, and knowledge capabilities through one consolidated
-              operating view, then open each specialist profile for scope,
-              expertise, and engagement fit.
+              Find a specialist for planning, building, or reviewing work. Each
+              profile explains what the skill does, when to use it, and how to
+              try its pack in your own coding assistant.
             </p>
             <div className={styles.heroActions}>
               <Link href="#hq-map" className={styles.primaryAction} onClick={handleEnterHQ}>
@@ -71,24 +70,23 @@ export default function HomePageContent() {
                 <dd>{stats.totalPlaybooks}</dd>
               </div>
               <div>
-                <dt className="label-sm">Online now</dt>
+                <dt className="label-sm">Demo online</dt>
                 <dd>{stats.onlineAgents}</dd>
               </div>
             </dl>
 
             <div className={styles.dutyPanel}>
               <div className={styles.dutyHeader}>
-                <p className="label-sm">Agents on duty</p>
-                <span className={styles.dutySignal}>Live roster</span>
+                <p className="label-sm">Demo online</p>
+                <span className={styles.dutySignal}>Illustration</span>
               </div>
               <div className={styles.dutyCount}>{stats.onlineAgents}</div>
               <p className={styles.dutyCopy}>
-                Public specialists currently online across {stats.totalDepartments} departments.
+                Status examples are part of the demo, not real-time availability.
               </p>
               <p className={styles.dutyMeta}>
-                {stats.totalPlaybooks} structured capability frameworks support
-                this public roster, giving you a clearer view of the depth,
-                range, and operating maturity behind each team.
+                Browse {stats.totalPlaybooks} playbooks to see which kind of
+                work each role can help with.
               </p>
             </div>
           </aside>
@@ -98,12 +96,11 @@ export default function HomePageContent() {
           <div className={styles.sectionIntro}>
             <div>
               <p className="label-sm">Floor map</p>
-              <h2>See the agency&apos;s operating structure in one business view.</h2>
+              <h2>Explore the teams on the floor.</h2>
             </div>
             <p>
-              Each team view, headcount, and route is tied to the same shared
-              roster, giving you a consistent picture of functional coverage,
-              team composition, and specialist access across desktop and mobile.
+              Choose a room to see its roles. Statuses on the floor map are
+              examples, not activity reports.
             </p>
           </div>
           <div className={styles.mapPanel}>
@@ -115,12 +112,11 @@ export default function HomePageContent() {
           <div className={styles.sectionIntro}>
             <div>
               <p className="label-sm">Department index</p>
-              <h2>Review the agency by function, remit, and team coverage.</h2>
+              <h2>Find a department by the work it handles.</h2>
             </div>
             <p>
-              The department index presents the same structure in a faster
-              business-facing format for comparing mandates, capability depth,
-              and specialist coverage.
+              Compare what each team covers and open the profiles relevant to
+              your task.
             </p>
           </div>
           <div className={styles.departmentGrid}>

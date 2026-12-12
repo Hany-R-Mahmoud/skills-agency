@@ -7,7 +7,7 @@ import { ConfigProvider } from "antd";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { defaultSocialImage, siteMetadata } from "@/lib/metadata";
+import { siteMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -28,24 +28,6 @@ export const metadata: Metadata = {
     capable: true,
     title: siteMetadata.siteName,
     statusBarStyle: "black-translucent",
-  },
-  openGraph: {
-    type: "website",
-    siteName: siteMetadata.siteName,
-    title: siteMetadata.siteName,
-    description: siteMetadata.defaultDescription,
-    url: siteMetadata.siteUrl,
-    images: [
-      {
-        ...defaultSocialImage,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteMetadata.siteName,
-    description: siteMetadata.defaultDescription,
-    images: [defaultSocialImage],
   },
 };
 
