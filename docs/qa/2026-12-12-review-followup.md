@@ -12,7 +12,7 @@ The review observed production `5ab3e09`. The implementation starts from GitHub 
 | 6. Design heading | Extraction artifact at 390 px: separate rendered lines, not glued text. No redesign. |
 | 7. Static activity feed | Confirmed static source; visible sample labels and example ordering replace apparent current elapsed times. |
 | 8. Encryption and terminal claims | Removed unsupported public statements and described the actual directory and privacy behavior. No new data collection. |
-| 9. Manifest | Added English manifest locale and useful shortcuts. Kept the existing install identity and start route. Combined icon purposes are allowed; physical mask clipping and screenshot quality were not verified, so no unsupported visual claim. |
+| 9. Manifest | Added English manifest locale. Kept the existing install identity and start route; omitted the proposed directory and setup shortcuts because their destinations are not cached offline. Combined icon purposes are allowed; physical mask clipping and screenshot quality were not verified, so no unsupported visual claim. |
 | 10. Sitemap | Confirmed one URL on production. Added About and generated canonical entries for existing public catalogue routes. |
 | 11. 3840-wide image claim | Not reproduced on mobile; natural browser selection was 750 px for loaded images in the 390 px test. This does not rule out high-DPR desktop optimization. No image regression assumed. |
 | 12. Lead capture and measurement | Do not gate public downloads or assume analytics are absent from static page text. Source already includes an external visit counter, optional Google Analytics, and Vercel Analytics; these are described on Privacy. Terms/pricing require a product decision. |

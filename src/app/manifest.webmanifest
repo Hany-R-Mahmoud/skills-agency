@@ -11,10 +11,6 @@
   "orientation": "any",
   "background_color": "#0b0d10",
   "theme_color": "#0b0d10",
-  "shortcuts": [
-    { "name": "Open the directory", "url": "/app" },
-    { "name": "Pack setup", "url": "/about#install" }
-  ],
   "icons": [
     {
       "src": "/icons/skills-agency-192.png",
