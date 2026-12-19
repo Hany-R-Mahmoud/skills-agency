@@ -39,23 +39,8 @@ export default function Sidebar({
     setTheme(nextTheme);
   }
 
-  function getMobileLabel(name: string): string {
-    const words = name
-      .replaceAll("&", "")
-      .split(" ")
-      .filter(Boolean);
 
-    if (words.length === 1) {
-      return words[0].slice(0, 4);
-    }
-
-    return words
-      .slice(0, 2)
-      .map((word) => word[0])
-      .join("")
-      .slice(0, 3);
-  }
-
+  const labels = { command: "Command", engineering: "Engineering", design: "Design", quality: "Quality", security: "Security", knowledge: "Research" };
   const version = getAgencyData().meta.version;
 
   return (
@@ -95,13 +80,13 @@ export default function Sidebar({
             </span>
           </Link>
           <p className={styles.copy}>
-            One live roster for every public operator.
+            A directory of public roles and skill packs.
           </p>
         </div>
 
         <section className={styles.statusCard}>
           <div>
-            <p className="label-sm">Agents on duty</p>
+            <p className="label-sm">Demo online</p>
             <strong>{stats.onlineAgents}</strong>
           </div>
           <dl className={styles.statusGrid}>
@@ -110,11 +95,11 @@ export default function Sidebar({
               <dd>{stats.totalAgents}</dd>
             </div>
             <div>
-              <dt className="label-sm">Busy</dt>
+              <dt className="label-sm">Demo busy</dt>
               <dd>{stats.busyAgents}</dd>
             </div>
             <div>
-              <dt className="label-sm">Idle</dt>
+              <dt className="label-sm">Demo idle</dt>
               <dd>{stats.idleAgents}</dd>
             </div>
             <div>
@@ -142,7 +127,7 @@ export default function Sidebar({
                 <span className={styles.linkBody}>
                   <span className={styles.linkTitle}>{department.name}</span>
                   <span className={styles.linkMeta}>
-                    {department.onlineCount} live
+                    {department.onlineCount} demo online
                   </span>
                 </span>
                 <span className={styles.linkCount}>{department.agentCount}</span>
@@ -158,8 +143,8 @@ export default function Sidebar({
       </aside>
 
       <nav className={styles.mobileNav} aria-label="Quick department navigation">
-        <Link href="/" className={styles.mobileHome} data-active={pathname === "/"} aria-current={pathname === "/" ? "page" : undefined}>
-          HQ
+        <Link href="/app" className={styles.mobileHome} data-active={pathname === "/app"} aria-current={pathname === "/app" ? "page" : undefined}>
+          Floor
         </Link>
         {departments.map((department) => {
           const isActive =
@@ -177,7 +162,7 @@ export default function Sidebar({
               aria-label={`Open ${department.name}`}
               title={department.name}
             >
-              {getMobileLabel(department.name)}
+              {labels[department.id] ?? department.name}
             </Link>
           );
         })}

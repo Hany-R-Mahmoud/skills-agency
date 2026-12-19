@@ -444,10 +444,11 @@
   .mobileLink,
   .mobileTheme,
   .mobileMute {
-    flex: 0 0 clamp(4.6rem, 18vw, 6rem);
+    flex: 0 0 auto;
+    min-width: 4.6rem;
     width: auto;
     min-height: 2.65rem;
-    padding: 0.55rem 0.4rem;
+    padding: 0.55rem 0.65rem;
     font-size: var(--text-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
@@ -455,7 +456,8 @@
   }
 
   .mobileInstall {
-    flex: 0 0 clamp(4.6rem, 18vw, 6rem);
+    flex: 0 0 auto;
+    min-width: 4.6rem;
     width: auto;
     min-height: 2.65rem;
     padding: 0.55rem 0.4rem;

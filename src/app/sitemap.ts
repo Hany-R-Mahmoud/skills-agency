@@ -1,7 +1,16 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://skills-agency.vercel.app";
+import { siteMetadata } from "@/lib/metadata";
+import { getAgentRouteParams, getDepartmentRouteParams } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${siteUrl}/` }];
+  const paths = [
+    "/",
+    "/app",
+    "/about",
+    "/privacy",
+    ...getDepartmentRouteParams().map(({ slug }) => `/departments/${slug}`),
+    ...getAgentRouteParams().map(({ id }) => `/agents/${id}`),
+  ];
+
+  return paths.map((path) => ({ url: new URL(path, siteMetadata.siteUrl).href }));
 }

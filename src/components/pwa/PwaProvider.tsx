@@ -5,7 +5,6 @@ import {
   buildHashTransportUrl,
   getPwaEnvironment,
   getPwaSurface,
-  hasRecentDismissal,
   hasRecentInstalledHint,
   PWA_STORAGE_KEYS,
   restoreHashFromTransport,
@@ -62,7 +61,6 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
   const [surface, setSurface] = useState<PwaSurface>(() => getPwaSurface());
   const [canPrompt, setCanPrompt] = useState(false);
   const [installedHint, setInstalledHint] = useState(false);
-  const [isPromotionVisible, setPromotionVisible] = useState(false);
   const [isHelpVisible, setHelpVisible] = useState(false);
 
   const refreshSurface = useCallback(() => {
@@ -75,16 +73,11 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
     restoreHashFromTransport();
     const hydrationTimer = window.setTimeout(() => {
       const storage = getStorage();
-      const nextSurface = refreshSurface();
-      const hasDismissed = hasRecentDismissal(storage);
+      refreshSurface();
       const hasInstalledHint = hasRecentInstalledHint(storage);
 
       setInstalledHint(hasInstalledHint);
       setReady(true);
-
-      if (!nextSurface.isStandalone && !hasInstalledHint && !hasDismissed) {
-        window.setTimeout(() => setPromotionVisible(true), 900);
-      }
     }, 0);
 
     return () => window.clearTimeout(hydrationTimer);
@@ -101,7 +94,6 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
       deferredPrompt.current = null;
       setCanPrompt(false);
       setInstalledHint(true);
-      setPromotionVisible(false);
       setHelpVisible(false);
       writeTimestamp(getStorage(), PWA_STORAGE_KEYS.installedAt);
       refreshSurface();
@@ -111,7 +103,6 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
       const nextSurface = refreshSurface();
       if (nextSurface.isStandalone) {
         setInstalledHint(true);
-        setPromotionVisible(false);
         setHelpVisible(false);
       }
     };
@@ -140,11 +131,9 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
 
   const dismissPromotion = useCallback(() => {
     writeTimestamp(getStorage(), PWA_STORAGE_KEYS.dismissedAt);
-    setPromotionVisible(false);
   }, []);
 
   const openInstallHelp = useCallback(() => {
-    setPromotionVisible(false);
     setHelpVisible(true);
   }, []);
 
@@ -162,8 +151,7 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
         writeTimestamp(getStorage(), PWA_STORAGE_KEYS.installedAt);
         setInstalledHint(true);
         setHelpVisible(false);
-        setPromotionVisible(false);
-      }
+        }
     } catch {
       openInstallHelp();
     } finally {
@@ -204,7 +192,8 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
     surface,
     canPrompt,
     shouldOfferInstall: ready && !surface.isStandalone && !installedHint,
-    isPromotionVisible,
+    // The catalogue uses its explicit install buttons, not timed promotion.
+    isPromotionVisible: false,
     openInstallHelp,
     dismissPromotion,
     install,
@@ -217,7 +206,6 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
     helpMode,
     install,
     isHelpVisible,
-    isPromotionVisible,
     openInBrowser,
     openInstallHelp,
     ready,
@@ -229,7 +217,7 @@ export default function PwaProvider({ children }: { children: ReactNode }) {
   return (
     <PwaContext.Provider value={value}>
       {children}
-      {(isPromotionVisible || isHelpVisible) && !surface.isStandalone && !installedHint ? (
+      {isHelpVisible && !surface.isStandalone && !installedHint ? (
         <PwaInstallPrompt />
       ) : null}
     </PwaContext.Provider>

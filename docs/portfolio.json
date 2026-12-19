@@ -53,13 +53,13 @@
     }
   ],
   "progress": {
-    "en": "Classified as showcase-ready by Apex Yard; this snapshot reflects the current repository evidence.",
-    "ar": "Classified as showcase-ready by Apex Yard; this snapshot reflects the current repository evidence."
+    "en": "Public catalogue includes role and pack guidance, illustrative status labels, privacy information, and recoverable 404 navigation.",
+    "ar": "الدليل العام يوضح أدوار المتخصصين واستخدام الحزم، ويميّز بيانات العرض، ويضم صفحة خصوصية وروابط رجوع من صفحة 404."
   },
   "issues": [
     {
-      "en": "No conventional test directory was detected.",
-      "ar": "No conventional test directory was detected."
+      "en": "Physical-device PWA installation has not been verified.",
+      "ar": "لم يتم التحقق من تثبيت تطبيق الويب على جهاز فعلي."
     }
   ],
   "suggestions": [
@@ -81,6 +81,6 @@
   },
   "source": {
     "workspace": "workspace/skills-agency",
-    "last_reviewed": "2026-07-31"
+    "last_reviewed": "2026-12-12"
   }
 }

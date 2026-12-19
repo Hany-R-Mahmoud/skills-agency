@@ -60,7 +60,7 @@ export default function OfficeFloor({ tiles, activeSlug }: OfficeFloorProps) {
                 >
                   <span className={styles.roomLabel}>{tile.label}</span>
                   <span className={styles.roomMeta}>
-                    {tile.onlineCount} online · {tile.agentCount} total
+                    {tile.onlineCount} demo online · {tile.agentCount} total
                   </span>
                 </Link>
               </div>
@@ -90,7 +90,7 @@ export default function OfficeFloor({ tiles, activeSlug }: OfficeFloorProps) {
             <div className={styles.mobileCopy}>
               <span className="label-sm">{tile.label}</span>
               <strong>{tile.tagline}</strong>
-              <span>{tile.onlineCount} online · {tile.busyCount} busy</span>
+              <span>Demo: {tile.onlineCount} online · {tile.busyCount} busy</span>
             </div>
           </Link>
         ))}

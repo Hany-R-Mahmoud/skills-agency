@@ -35,6 +35,10 @@ export default function MainArea({
           </header>
         ) : null}
         <div className={styles.content}>{children}</div>
+        <nav aria-label="Site information" className="agency-info-links">
+          <a href="/about">About the directory and pack setup</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
       </div>
     </main>
   );

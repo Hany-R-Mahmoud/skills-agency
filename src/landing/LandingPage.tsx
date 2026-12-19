@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
 import { ThemeIconToggle } from './ThemeIconToggle';
 
 
@@ -32,7 +34,7 @@ export function LandingPage() {
   return (
     <div className="product-landing" lang={locale} dir={arabic ? 'rtl' : 'ltr'}>
       <header className="product-landing__header">
-        <a href="/" className="product-landing__brand"><img src="/icons/skills-agency-192.png" width="42" height="42" alt="" />{text.name}</a>
+        <Link href="/" className="product-landing__brand"><Image src="/icons/skills-agency-192.png" width={42} height={42} alt="" unoptimized />{text.name}</Link>
         <button type="button" lang={arabic ? 'en' : 'ar'} onClick={() => setLocale(arabic ? 'en' : 'ar')}>{arabic ? 'English' : 'العربية'}</button>
         <ThemeIconToggle theme={theme} onChange={setTheme} arabic={arabic} />
       </header>
@@ -46,11 +48,15 @@ export function LandingPage() {
             <h1>{text.head}</h1><p>{text.intro}</p><p>{arabic ? 'الدليل العام متاح من غير حساب، وواجهة الوكالة بالإنجليزي. الأمثلة للتوضيح، مش تنفيذ تلقائي للمهام.' : 'The public directory needs no account. Its interface is in English. Examples illustrate routing, not automatic task execution.'}</p>
             <div className="product-landing__actions">
 
-              <a className="product-landing__primary" href="/app">{text.cta}</a>
+              <Link className="product-landing__primary" href="/app">{text.cta}</Link>
             </div>
           </div>
         </section>
         <LandingSections arabic={arabic} />
+        <nav aria-label={arabic ? 'عن الموقع' : 'Site information'} className="agency-info-links">
+          <Link href="/about">{arabic ? 'عن الدليل واستخدام الحزم' : 'About the directory and pack setup'}</Link>
+          <Link href="/privacy">{arabic ? 'الخصوصية' : 'Privacy'}</Link>
+        </nav>
       </main>
     </div>
   );

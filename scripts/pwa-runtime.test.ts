@@ -56,3 +56,13 @@ test("hash transport moves a deep-link hash into a query parameter", () => {
   assert.equal(transported.hash, "");
   assert.equal(transported.searchParams.get("__pwa_hash"), "roster");
 });
+
+test("manifest preserves installed identity without shortcuts to uncached destinations", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const manifest = JSON.parse(await readFile("src/app/manifest.webmanifest", "utf8"));
+  assert.equal(manifest.id, "/");
+  assert.equal(manifest.scope, "/");
+  assert.equal(manifest.start_url, "/");
+  assert.equal(Object.hasOwn(manifest, "shortcuts"), false);
+  assert.equal(manifest.lang, "en");
+});

@@ -40,7 +40,7 @@ export default function DeptRoom(props: DeptRoomProps) {
             <dd>{props.department.agentCount}</dd>
           </div>
           <div>
-            <dt className="label-sm">Online</dt>
+            <dt className="label-sm">Demo online</dt>
             <dd>{props.department.onlineCount}</dd>
           </div>
         </dl>
@@ -64,7 +64,7 @@ export default function DeptRoom(props: DeptRoomProps) {
                   <strong>{agent.name}</strong>
                   <span className={styles.statusMeta}>
                     <StatusPip status={agent.status} />
-                    {agent.status}
+                    Demo: {agent.status}
                   </span>
                 </div>
                 <span className={styles.agentRole}>{agent.role}</span>

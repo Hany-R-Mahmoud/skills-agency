@@ -13,10 +13,7 @@ interface AgentPageProps {
 }
 
 export default function AgentPage({ agent, relatedAgents }: AgentPageProps) {
-  const invocationOptions = [
-    agent.invocation.legacy ?? `$${agent.id}`,
-    agent.invocation.slash,
-  ];
+  const codexSkill = agent.invocation.legacy ?? `$${agent.id}`;
 
   return (
     <article className={styles.page} data-department={agent.departmentId}>
@@ -40,7 +37,7 @@ export default function AgentPage({ agent, relatedAgents }: AgentPageProps) {
               <Link href={`/departments/${agent.departmentSlug}`} className={styles.backLink}>
                 Back to {agent.departmentName}
               </Link>
-              <Link href="/" className={styles.backLink}>
+              <Link href="/app" className={styles.backLink}>
                 Back to floor
               </Link>
             </div>
@@ -50,7 +47,7 @@ export default function AgentPage({ agent, relatedAgents }: AgentPageProps) {
           <p className={styles.role}>{agent.role}</p>
           <div className={styles.statusRow}>
             <StatusPip status={agent.status} />
-            <span>{agent.status}</span>
+            <span>Demo: {agent.status}</span>
             <span className={styles.departmentBadge}>{agent.departmentName}</span>
           </div>
           <p className={styles.voiceLine}>“{agent.voiceLine}”</p>
@@ -63,18 +60,22 @@ export default function AgentPage({ agent, relatedAgents }: AgentPageProps) {
             <p className={styles.description}>{agent.description}</p>
           </section>
 
-          <section className={styles.commandPanel}>
-            <div className={styles.sectionHeader}>
-              <p className="label-sm">How to call this agent</p>
-            </div>
-            <div className={styles.commandGrid}>
-              {invocationOptions.map((command) => (
-                <article key={command} className={styles.commandCard}>
-                  <code>{command}</code>
-                </article>
-              ))}
-            </div>
-          </section>
+          {agent.downloadUrl ? (
+            <section className={styles.commandPanel}>
+              <div className={styles.sectionHeader}>
+                <p className="label-sm">Try this skill in your coding assistant</p>
+              </div>
+              <p>Download and extract the pack, then follow the <Link href="/about#install">setup instructions</Link>.</p>
+              <div className={styles.commandGrid}>
+                <div className={styles.commandCard}>
+                  <span>Codex</span> <code>{codexSkill}</code>
+                </div>
+                <div className={styles.commandCard}>
+                  <span>OpenCode</span> <code>{agent.id}</code> (ask it to load the skill)
+                </div>
+              </div>
+            </section>
+          ) : null}
 
           {agent.downloadUrl ? (
             <div className={styles.actions}>
@@ -83,7 +84,7 @@ export default function AgentPage({ agent, relatedAgents }: AgentPageProps) {
                 className={styles.primaryAction}
                 download
               >
-                Download full pack
+                Download {agent.name} pack
               </a>
             </div>
           ) : null}
