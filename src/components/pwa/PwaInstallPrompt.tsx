@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CopyOutlined, DownloadOutlined, ExportOutlined, CloseOutlined } from "@ant-design/icons";
 import { copyText } from "@/lib/pwa";
 import { usePwa } from "./PwaProvider";
@@ -39,6 +40,7 @@ function getHelpCopy(mode: ReturnType<typeof usePwa>["helpMode"]): {
   }
 }
 export default function PwaInstallPrompt() {
+  const pathname = usePathname();
   const {
     canPrompt,
     dismissPromotion,
@@ -78,7 +80,7 @@ export default function PwaInstallPrompt() {
 
   return (
     <>
-      {isPromotionVisible ? (
+      {isPromotionVisible && pathname && pathname !== "/" ? (
         <aside className={styles.promotion} aria-label="Install this app">
           <div className={styles.promotionCopy}>
             <span className={styles.eyebrow}>Device shortcut</span>
